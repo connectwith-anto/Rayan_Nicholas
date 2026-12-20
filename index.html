@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Baptism of Rayan Nicholas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #b52c49;
+  --deep-red: #81243a;
+  --ink: #633b45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fffafb;
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+/* FRONT PAGE */
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 70px 24px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at center,
+    #ffffff 0%,
+    #fff7f9 58%,
+    #f6dce2 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  border: 1px solid #cf8796;
+  outline: 1px solid #f0d1d8;
+  outline-offset: 6px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  width: 100%;
+}
+
+.kicker {
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.script {
+  font-family: "Great Vibes", cursive;
+  color: var(--red);
+  font-size: clamp(42px, 8vw, 76px);
+  margin: 18px 0;
+}
+
+.baptism-label {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--deep-red);
+  font-size: 25px;
+  letter-spacing: 3px;
+  margin: 20px 0 5px;
+}
+
+h1 {
+  color: var(--red);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(58px, 12vw, 112px);
+  line-height: 1;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.ornament {
+  color: var(--red);
+  font-size: 25px;
+  margin: 22px 0;
+}
+
+.subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.names {
+  margin-top: 20px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* GRANDPARENTS */
+
+.grandparents {
+  max-width: 650px;
+  margin: 30px auto 0;
+  padding-top: 5px;
+}
+
+.grandparents-label {
+  color: var(--red);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  margin-bottom: 16px;
+}
+
+.grandparents-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grandparents-grid div {
+  color: var(--ink);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+/* BIBLE VERSE */
+
+section {
+  padding: 75px 20px;
+}
+
+.verse-section {
+  background: linear-gradient(#fffafb, #fff0f3);
+  text-align: center;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  color: var(--deep-red);
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(36px, 7vw, 55px);
+  font-weight: 500;
+}
+
+.section-sub {
+  margin-bottom: 30px;
+  color: #b45c70;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.verse {
+  max-width: 760px;
+  margin: auto;
+  color: #783b4a;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(25px, 4.6vw, 36px);
+  line-height: 1.45;
+}
+
+.reference {
+  margin-top: 14px;
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+/* EVENT DETAILS */
+
+.details {
+  background: #ffffff;
+  text-align: center;
+}
+
+.details-card {
+  max-width: 780px;
+  margin: auto;
+  padding: 40px 22px;
+  border: 1px solid #d99aa7;
+  background: linear-gradient(135deg, #fff, #fff6f8);
+}
+
+.date {
+  margin: 10px 0;
+  color: var(--deep-red);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 40px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.detail {
+  padding: 20px 10px;
+  border-top: 1px solid #f0d7dc;
+}
+
+.symbol {
+  color: var(--red);
+  font-size: 28px;
+}
+
+.detail h3 {
+  margin: 10px 0;
+  color: var(--deep-red);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 29px;
+  font-weight: 600;
+}
+
+.detail p {
+  margin: 7px 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.time {
+  color: var(--red);
+  font-size: 23px !important;
+  font-weight: 600;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.church-name {
+  color: var(--deep-red);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.location-name {
+  color: var(--deep-red);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 35px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.dinner-icon {
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+/* FALLING DOVES AND HEARTS */
+
+.falling {
+  position: fixed;
+  top: -40px;
+  z-index: 10;
+  pointer-events: none;
+  color: var(--red);
+  text-shadow: 0 2px 8px #ffffff;
+  animation: fall linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  to {
+    transform:
+      translate3d(var(--drift), 110vh, 0)
+      rotate(360deg);
+    opacity: 0.05;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+  section {
+    padding: 60px 16px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-card {
+    padding: 30px 16px;
+  }
+
+  .grandparents-grid {
+    gap: 8px;
+  }
+
+  .grandparents-grid div {
+    font-size: 19px;
+  }
+
+  .church-name {
+    font-size: 22px;
+  }
+
+  .location-name {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<header class="hero">
+
+<div class="hero-inner">
+
+<div class="kicker">
+With grateful hearts & heavenly blessings
+</div>
+
+<div class="script">
+You are joyfully invited to celebrate
+</div>
+
+<div class="baptism-label">
+THE HOLY BAPTISM OF
+</div>
+
+<h1>Rayan Nicholas</h1>
+
+<div class="ornament">✧ ❦ ✧</div>
+
+<div class="subtitle">
+A precious child of God
+</div>
+
+<div class="names">
+Baby of Raja & Kavya
+</div>
+
+<!-- GRANDPARENTS -->
+
+<div class="grandparents">
+
+<div class="grandparents-label">
+Grandchild of
+</div>
+
+<div class="grandparents-grid">
+
+<div>
+Mr.Antony Muthu<br>
+Mrs.Mary Stella Bai
+</div>
+
+<div>
+Mr.Jeya Suthahar<br>
+Mrs.Daisy Silva
+</div>
+
+</div>
+</div>
+
+</div>
+</header>
+
+<main>
+
+<!-- MATTHEW VERSE -->
+
+<section class="verse-section">
+
+<h2 class="section-title">
+A Blessing from Above
+</h2>
+
+<div class="section-sub">
+Wrapped in grace · Held in love
+</div>
+
+<div class="verse">
+“The heavens were opened and the Spirit of God descended like a dove.”
+</div>
+
+<div class="reference">
+MATTHEW 3:16
+</div>
+
+<br>
+
+<audio id="bgm" loop>
+  <source src="C:\Users\Kavya\Desktop\rayansong.mp3" type="audio/mpeg">
+</audio>
+
+<button id="toggle">Play Music</button>
+
+<script>
+  const music = document.getElementById("bgm");
+  const btn = document.getElementById("toggle");
+
+  btn.addEventListener("click", () => {
+    if (music.paused) {
+      music.play();
+      btn.textContent = "Pause Music";
+    } else {
+      music.pause();
+      btn.textContent = "Play Music";
+    }
+  });
+</script>
+
+</section>
+
+<!-- CELEBRATION DETAILS -->
+
+<section class="details">
+
+<h2 class="section-title">
+The Celebration
+</h2>
+
+<div class="section-sub">
+A day of faith, love & thanksgiving
+</div>
+
+<div class="details-card">
+
+<div class="symbol">✧ ♡ ✧</div>
+
+<div class="date">
+January 16,2026 <br>
+Saturday
+</div>
+
+<div class="detail-grid">
+
+<!-- CHURCH -->
+
+<div class="detail">
+
+<div class="symbol">⛪</div>
+
+<h3>Sacrament of Baptism</h3>
+
+<p class="time">
+4.00 PM
+</p>
+
+<p class="church-name">
+Sahaya Madha Church
+</p>
+
+<p class="church-name">
+N.G.O "A" Colony, Tirunelveli <br>
+
+<a href="https://maps.app.goo.gl/xon7bwvNnNvyFm8f7"
+   target="_blank" rel="noopener">
+  View on Google Maps
+</a>
+
+</p>
+
+</div>
+
+<!-- DINNER -->
+
+<div class="detail">
+
+<div class="dinner-icon">🍽️</div>
+
+<h3>Celebrations and Dinner</h3>
+
+<p class="time">
+6.00 PM
+</p>
+
+<p class="location-name">
+Eden Garden
+</p>
+
+<p class="location-name">
+Near Jeba Garden, Opp to Police Quarters, Tirunelveli <br>
+
+<a href="https://maps.app.goo.gl/vYj1zWazUcm9pXoU9"
+   target="_blank" rel="noopener">
+  View on Google Maps
+</a>
+
+</div>
+
+</div>
+
+
+<div class="ornament">
+❧ ✧ ❧
+</div>
+
+<p style="font-family:'Cormorant Garamond',serif;font-size:23px">
+Your presence will make our celebration even more special.
+</p>
+
+</div>
+</section>
+
+</main>
+
+<!-- FALLING ANIMATION -->
+
+<script>
+
+const symbols = ["🕊️", "♡", "♥️", "✧"];
+
+function createFallingSymbol() {
+
+  const item = document.createElement("span");
+
+  item.className = "falling";
+
+  item.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  item.style.left = Math.random() * 100 + "vw";
+
+  item.style.fontSize =
+    (13 + Math.random() * 17) + "px";
+
+  item.style.setProperty(
+    "--drift",
+    (Math.random() * 150 - 75) + "px"
+  );
+
+  item.style.animationDuration =
+    (8 + Math.random() * 8) + "s";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 17000);
+}
+
+setInterval(createFallingSymbol, 650);
+
+</script>
+
+</body>
+</html>
